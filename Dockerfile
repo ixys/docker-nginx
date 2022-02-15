@@ -12,10 +12,12 @@ RUN adduser -u 1000 -D -S -G www-data www-data
 
 RUN rm -rf /var/www/* /etc/nginx/conf.d/*
 
-COPY config/nginx-*   /usr/local/bin/
-COPY config/*.conf    /etc/nginx/
+COPY config/nginx-*         /usr/local/bin/
+COPY config/conf.d/*.conf   /etc/nginx/conf.d/
+COPY config/*.conf          /etc/nginx/
 
-RUN chown -R www-data /etc/nginx/ && chmod +x /usr/local/bin/nginx-*
+RUN chown -R www-data /etc/nginx/ && \
+    chmod +x /usr/local/bin/nginx-*
 
 # The PHP-FPM Host
 ## Localhost is the sensible default assuming image run on a k8S Pod
