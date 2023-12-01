@@ -29,7 +29,7 @@ build:
     - echo -n $CI_REGISTRY_PASSWORD | docker login registry.ixys.dev -u $CI_REGISTRY_USER --password-stdin
     - echo -n $SCW_SECRET_KEY | docker login rg.fr-par.scw.cloud/registry-ixys-dev -u nologin --password-stdin
   script:
-    - docker build --pull --cache-from $IMAGE_TAG_LATEST -t $IMAGE_TAG_BUILD -t $IMAGE_TAG_BRANCH -t $IMAGE_TAG_LATEST -t $IMAGE_SCW_TAG_BUILD -t $IMAGE_SCW_TAG_LATEST -t $CI_REGISTRY_IMAGE src/
+    - docker build --pull --cache-from $IMAGE_TAG_LATEST -t $IMAGE_TAG_BUILD -t $IMAGE_TAG_BRANCH -t $IMAGE_TAG_LATEST -t $IMAGE_SCW_TAG_BUILD -t $IMAGE_SCW_TAG_LATEST -t $CI_REGISTRY_IMAGE .
     - docker push $IMAGE_TAG --all-tags
     - docker push $IMAGE_SCW --all-tags
 
