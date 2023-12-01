@@ -1,7 +1,7 @@
 # Build image from nginx
 FROM nginx:stable-alpine
 
-LABEL Maintainer="Julien SIMONCINI <julien@h0m3.cloud>" \
+LABEL Maintainer="Julien SIMONCINI <julien@ixys.dev>" \
       Description="Container Nginx with default config."
 
 # set timezone
