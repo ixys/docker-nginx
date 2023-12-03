@@ -25,9 +25,6 @@ ENV PHP_FPM_HOST "localhost"
 ENV PHP_FPM_PORT "9000"
 ENV NGINX_LOG_FORMAT "json"
 
-# For Documentation
-EXPOSE 8080
-
 # Switch User
 USER www-data
 
