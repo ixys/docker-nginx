@@ -11,8 +11,8 @@ RUN apk add --no-cache tzdata \
     && apk del tzdata
 
 # Ajout groupe + utilisateur www-data (uid 1000)
-RUN addgroup -S www-data \
-    && adduser -u 1000 -D -S -G www-data www-data
+RUN if ! grep -q '^www-data:' /etc/group; then addgroup -S www-data; fi \
+ && if ! grep -q '^www-data:' /etc/passwd; then adduser -u 1000 -D -S -G www-data www-data; fi
 
 # Nettoyage des conf Nginx et webroot
 RUN rm -rf /var/www/* /etc/nginx/conf.d/*
